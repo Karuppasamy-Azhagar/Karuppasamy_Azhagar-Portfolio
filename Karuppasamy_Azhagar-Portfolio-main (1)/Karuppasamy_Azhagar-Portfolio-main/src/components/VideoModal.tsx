@@ -168,14 +168,18 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onNavi
             <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 bg-white/[0.04] p-5 sm:flex-row sm:items-center">
               <div>
                 <p className="text-sm leading-relaxed text-gray-100 sm:text-base">{project.description ?? `${project.title}, ${project.subtitle}`}</p>
-                {project.tags && project.tags.length > 0 && (
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {project.tags.map((t) => (
-                      <li key={t} className="glass-chip rounded-full px-3 py-1 text-xs font-medium text-gray-100">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
+                {project.technologyDetails && project.technologyDetails.length > 0 && (
+                  <div className="mt-4">
+                    <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-red-400">Technologies Used</h4>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {project.technologyDetails.map((technology) => (
+                        <div key={technology.name} className="glass-chip rounded-xl border border-white/10 p-3">
+                          <p className="text-xs font-bold text-white">{technology.name}</p>
+                          <p className="mt-1 text-[11px] leading-relaxed text-gray-300">{technology.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-2.5 shrink-0">
