@@ -799,9 +799,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
           <div><span className="text-xs uppercase tracking-[0.2em] text-red-400 font-bold">More documented work</span><h3 className="text-2xl md:text-3xl font-black text-white mt-2">OTHER PROJECTS</h3></div>
           <span className="text-xs text-gray-500">9 projects</span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="minor-projects-orbit grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {otherProjects.map((proj) => (
-            <button key={proj.id} type="button" data-project-fallback onClick={() => onSelectProject(proj)} className="glass glass-panel-card h-auto p-0 block whitespace-normal rounded-2xl overflow-hidden text-left group hover:scale-[1.02] transition-transform duration-300">
+            <button key={proj.id} type="button" data-project-fallback onClick={() => onSelectProject(proj)} className="minor-project-card glass glass-panel-card h-auto p-0 block whitespace-normal rounded-2xl overflow-hidden text-left group hover:scale-[1.02] transition-transform duration-300">
               {proj.poster ? <ProjectVideoFallback project={proj} /> : <div className="project-video-fallback flex items-center justify-center bg-gradient-to-br from-[#191015] to-[#08080b]"><span className="px-6 text-center text-xs uppercase tracking-[0.18em] text-gray-500">Project documentation · Gallery images not published</span></div>}
               <div className="p-5"><span className="text-xs uppercase tracking-[0.2em] text-red-400 font-bold">{proj.category}</span><h3 className="text-xl font-black text-white mt-1">{proj.title}</h3><p className="text-gray-400 text-sm mt-1">{proj.subtitle}</p></div>
             </button>

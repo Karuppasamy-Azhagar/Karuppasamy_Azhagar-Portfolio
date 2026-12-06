@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { Menu, X } from 'lucide-react';
 import { SITE } from '../data/portfolioData';
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,6 +46,16 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
 
+        <button
+          type="button"
+          className="md:hidden glass-chip rounded-xl p-2 text-white"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
         {/* Action Button */}
         <div className="hidden sm:block">
           <a
@@ -54,6 +66,20 @@ export const Navbar: React.FC = () => {
           </a>
         </div>
       </div>
+      {menuOpen && (
+        <div className="md:hidden glass max-w-7xl mx-auto mt-2 rounded-2xl p-4 flex flex-col gap-1">
+          {['Projects', 'About', 'Credentials', 'Skills', 'Contact'].map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              onClick={() => setMenuOpen(false)}
+              className="rounded-xl px-4 py-3 text-sm font-bold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5"
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+      )}
     </nav>
   );
 };

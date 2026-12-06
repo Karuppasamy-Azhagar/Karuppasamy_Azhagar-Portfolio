@@ -27,7 +27,7 @@ export const HERO = {
   secondaryButton: 'Get In Touch',
   image: '/assets/hero-red-bg.jpg',
   imageAlt: 'Portrait of Karuppasamy',
-  imagePosition: '69% 24%',
+  imagePosition: '69% 14%',
 };
 
 /* ───────────── 3. LOADING SCREEN ───────────── */

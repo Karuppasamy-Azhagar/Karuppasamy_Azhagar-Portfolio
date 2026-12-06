@@ -23,8 +23,8 @@ export const Services: React.FC = () => {
     <section id="credentials" ref={sectionRef} className="relative w-full text-gray-100 py-24 px-5 md:px-12 lg:px-20 border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-14">
-          <span className="text-[#ff5368] font-bold uppercase text-xs md:text-sm tracking-[0.24em]">Education · Training · Achievements</span>
-          <h2 className="mt-3 text-4xl md:text-6xl font-black tracking-tight uppercase text-white">CREDENTIALS.</h2>
+          <span className="text-[#ff5368] font-bold uppercase text-xs md:text-sm tracking-[0.24em]">Education · Certifications · Achievements</span>
+          <h2 className="mt-3 text-4xl md:text-6xl font-black tracking-tight uppercase text-white">EDUCATION & AWARDS.</h2>
           <div className="w-16 h-1 bg-[#ff334b] rounded-full mx-auto mt-4" />
           <p className="mt-5 text-gray-400 max-w-2xl mx-auto">Academic qualifications, completed learning programmes and documented awards.</p>
         </div>
